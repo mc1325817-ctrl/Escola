@@ -1,0 +1,362 @@
+# Escola
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Conecta Escola | CETI José Basson</title>
+
+<style>
+:root {
+    --verde: #90EE90;
+    --verde-escuro: #318447;
+    --fundo: #F4FFF4;
+    --branco: #FFFFFF;
+    --texto: #24452A;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+    scroll-behavior: smooth;
+}
+
+body {
+    background: var(--fundo);
+    color: var(--texto);
+}
+
+header {
+    background: linear-gradient(120deg, #90EE90, #C8F7C5);
+    text-align: center;
+    padding: 30px 15px;
+}
+
+header h1 {
+    color: #245C32;
+    font-size: 32px;
+}
+
+header p {
+    margin-top: 8px;
+}
+
+nav {
+    background: var(--verde-escuro);
+    padding: 15px;
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 18px;
+    position: sticky;
+    top: 0;
+    z-index: 10;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+nav a:hover {
+    color: #D8FFD8;
+}
+
+.banner {
+    text-align: center;
+    padding: 30px 15px;
+}
+
+.banner img {
+    width: 90%;
+    max-width: 850px;
+    height: 300px;
+    object-fit: cover;
+    border-radius: 15px;
+    box-shadow: 0 4px 12px #0002;
+}
+
+.banner h2 {
+    margin-top: 20px;
+    color: var(--verde-escuro);
+}
+
+.container {
+    width: 90%;
+    max-width: 1100px;
+    margin: auto;
+}
+
+section {
+    padding: 35px 0;
+}
+
+section h2 {
+    color: var(--verde-escuro);
+    margin-bottom: 20px;
+    text-align: center;
+}
+
+.card {
+    background: white;
+    padding: 22px;
+    border-radius: 14px;
+    margin-bottom: 18px;
+    box-shadow: 0 3px 10px #00000012;
+}
+
+.grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+    gap: 18px;
+}
+
+input, textarea, select {
+    width: 100%;
+    padding: 12px;
+    margin: 8px 0;
+    border: 1px solid #B8DDB8;
+    border-radius: 8px;
+    font-size: 15px;
+}
+
+button {
+    background: var(--verde-escuro);
+    color: white;
+    border: none;
+    padding: 12px 18px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+button:hover {
+    background: #246B37;
+}
+
+.item {
+    background: #EDFFED;
+    padding: 15px;
+    margin-top: 12px;
+    border-left: 5px solid var(--verde-escuro);
+    border-radius: 8px;
+}
+
+.galeria img {
+    width: 100%;
+    height: 180px;
+    object-fit: cover;
+    border-radius: 12px;
+}
+
+footer {
+    background: var(--verde-escuro);
+    color: white;
+    text-align: center;
+    padding: 25px;
+    margin-top: 30px;
+}
+
+.pequeno {
+    font-size: 13px;
+    color: #58715B;
+}
+
+@media(max-width: 600px) {
+    header h1 { font-size: 25px; }
+    .banner img { height: 200px; }
+    nav { gap: 12px; }
+    nav a { font-size: 13px; }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <h1>🌱 CONECTA ESCOLA</h1>
+    <p>Conectando alunos, professores e conhecimento!</p>
+    <h3>CETI JOSÉ BASSON</h3>
+</header>
+
+<nav>
+    <a href="#inicio">Início</a>
+    <a href="#sugestoes">Sugestões</a>
+    <a href="#calendario">Calendário</a>
+    <a href="#horarios">Horários</a>
+    <a href="#noticias">Notícias</a>
+    <a href="#merenda">Merenda</a>
+    <a href="#galeria">Galeria</a>
+</nav>
+
+<div class="banner" id="inicio">
+    <img src="https://i.postimg.cc/YCqxj0X1/IMG-20261207-WA0091.jpg"
+         alt="Foto do CETI José Basson">
+    <h2>Bem-vindo ao Conecta Escola!</h2>
+    <p>Um espaço de informação, participação e comunicação escolar.</p>
+</div>
+
+<main class="container">
+
+<section id="sugestoes">
+    <h2>💬 Mural de sugestões</h2>
+    <div class="card">
+        <p>Compartilhe ideias, elogios ou pontos que podem melhorar na escola.</p>
+
+        <form id="formSugestao">
+            <input type="text" id="nome" placeholder="Seu nome (opcional)">
+            <select id="tipo" required>
+                <option value="">Tipo de mensagem</option>
+                <option>Elogio</option>
+                <option>Sugestão</option>
+                <option>Ponto negativo</option>
+            </select>
+            <textarea id="mensagem" placeholder="Escreva sua mensagem..." required></textarea>
+            <button type="submit">Enviar sugestão</button>
+        </form>
+
+        <div id="listaSugestoes"></div>
+        <p class="pequeno">As mensagens ficam salvas somente neste navegador.</p>
+    </div>
+</section>
+
+<section id="calendario">
+    <h2>📅 Calendário escolar</h2>
+    <div class="grid">
+        <div class="card">
+            <h3>📝 Provas</h3>
+            <p>Datas das avaliações: a confirmar pela escola.</p>
+        </div>
+        <div class="card">
+            <h3>🎉 Eventos</h3>
+            <p>Eventos e atividades escolares: a confirmar.</p>
+        </div>
+        <div class="card">
+            <h3>📚 Atividades</h3>
+            <p>Confira os prazos e atividades com seus professores.</p>
+        </div>
+    </div>
+</section>
+
+<section id="horarios">
+    <h2>🕒 Horários dos professores</h2>
+    <div class="card">
+        <p>Consulte os horários de atendimento e aulas.</p>
+        <p><strong>Informações:</strong> horários oficiais a serem adicionados pela direção.</p>
+        <p class="pequeno">Esta área pode receber uma tabela atualizada da escola.</p>
+    </div>
+</section>
+
+<section id="noticias">
+    <h2>📢 Notícias e comunicados</h2>
+    <div class="grid">
+        <div class="card">
+            <h3>📌 Aviso escolar</h3>
+            <p>Acompanhe neste espaço os comunicados importantes da escola.</p>
+        </div>
+        <div class="card">
+            <h3>🏫 Vida escolar</h3>
+            <p>Fique por dentro de projetos, atividades e novidades.</p>
+        </div>
+    </div>
+</section>
+
+<section id="merenda">
+    <h2>🍎 Cardápio da merenda</h2>
+    <div class="card">
+        <p><strong>Cardápio semanal:</strong></p>
+        <p>Segunda-feira: a confirmar.</p>
+        <p>Terça-feira: a confirmar.</p>
+        <p>Quarta-feira: a confirmar.</p>
+        <p>Quinta-feira: a confirmar.</p>
+        <p>Sexta-feira: a confirmar.</p>
+        <p class="pequeno">O cardápio oficial deve ser informado pela escola.</p>
+    </div>
+</section>
+
+<section id="galeria">
+    <h2>📸 Galeria de fotos</h2>
+    <div class="grid galeria">
+        <div class="card">
+            <img src="https://images.unsplash.com/photo-1509062522246-3755977927d7"
+                 alt="Sala de aula">
+            <p>Ambiente escolar</p>
+        </div>
+        <div class="card">
+            <img src="https://images.unsplash.com/photo-1523050854058-8df90110c9f1"
+                 alt="Estudantes">
+            <p>Educação e aprendizagem</p>
+        </div>
+        <div class="card">
+            <img src="https://images.unsplash.com/photo-1503676260728-1c00da094a0b"
+                 alt="Material escolar">
+            <p>Conhecimento</p>
+        </div>
+    </div>
+    <p class="pequeno">Imagens ilustrativas. Substitua por fotos autorizadas da escola.</p>
+</section>
+
+</main>
+
+<footer>
+    <h3>🌱 CONECTA ESCOLA</h3>
+    <p>CETI José Basson – Cocal, Piauí</p>
+    <p>Projeto escolar de Desenvolvimento de Sistemas</p>
+    <p>Educação, comunicação e participação!</p>
+</footer>
+
+<script>
+const formulario = document.getElementById("formSugestao");
+const lista = document.getElementById("listaSugestoes");
+
+let sugestoes = JSON.parse(localStorage.getItem("sugestoesConecta")) || [];
+
+function mostrarSugestoes() {
+    lista.innerHTML = "";
+
+    sugestoes.forEach(function(s) {
+        const item = document.createElement("div");
+        item.className = "item";
+
+        const titulo = document.createElement("strong");
+        titulo.textContent = s.tipo + " — " + s.nome;
+
+        const texto = document.createElement("p");
+        texto.textContent = s.mensagem;
+
+        item.appendChild(titulo);
+        item.appendChild(texto);
+        lista.appendChild(item);
+    });
+}
+
+formulario.addEventListener("submit", function(event) {
+    event.preventDefault();
+
+    const novaSugestao = {
+        nome: document.getElementById("nome").value.trim() || "Anônimo",
+        tipo: document.getElementById("tipo").value,
+        mensagem: document.getElementById("mensagem").value.trim()
+    };
+
+    sugestoes.push(novaSugestao);
+
+    localStorage.setItem(
+        "sugestoesConecta",
+        JSON.stringify(sugestoes)
+    );
+
+    formulario.reset();
+    mostrarSugestoes();
+
+    alert("Sua mensagem foi registrada neste dispositivo!");
+});
+
+mostrarSugestoes();
+</script>
+
+</body>
+</html>
